@@ -78,6 +78,8 @@
   <arg name="show_rviz" default="true" doc="Enables rviz in gazebo" />
   <arg name="rviz_file" default="nav"/>
   <arg name="rviz_prefix" default="" doc="launch-prefix for RViz, e.g. gdb for a crash backtrace" />
+  <arg name="viz_visible_peds_only" default="false" doc="RViz: draw only pedestrians the robot's laser sees (in range, not behind walls or other pedestrians); display only, the planner still uses every pedestrian" />
+  <param name="viz_visible_peds_only" type="bool" value="$(arg viz_visible_peds_only)" />
   
   <arg name="auto_reset" default="true"/>
 
