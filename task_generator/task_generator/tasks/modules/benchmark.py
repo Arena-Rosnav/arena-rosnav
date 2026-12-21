@@ -58,6 +58,14 @@ def _ped_vmax_args() -> typing.List[str]:
         return []
     return [f"ped_vmax:={ped_vmax}"]
 
+def _viz_visible_peds_only_args() -> typing.List[str]:
+    """
+    viz_visible_peds_only launch argument for a relaunch, empty unless this launch enabled it.
+    """
+    if not rosparam_get(bool, "viz_visible_peds_only", False):
+        return []
+    return ["viz_visible_peds_only:=true"]
+
 def _man_gap_selection_args() -> typing.List[str]:
     """
     Manual gap selection launch arguments for a relaunch, empty for those this launch did not set.
@@ -553,6 +561,7 @@ class Mod_Benchmark(TM_Module):
                     f"man_gap:={rosparam_get(str, 'man_gap', False)}",
                     f"force_factor:={rosparam_get(float, 'force_factor', 0.0)}",
                     *_ped_vmax_args(),
+                    *_viz_visible_peds_only_args(),
                     *_man_gap_selection_args(),
                     *_learned_gap_scorer_args(),
                     *_il_goal_cursor_args(),
